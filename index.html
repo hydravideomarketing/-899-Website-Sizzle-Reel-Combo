@@ -629,8 +629,8 @@ src="https://www.facebook.com/tr?id=2589113894876642&ev=PageView&noscript=1"/></
       <label class="fl" for="h-email">Email</label>
       <input id="h-email" name="email" type="email" required placeholder="you@business.com">
       <label class="fl" for="h-phone">Phone</label>
-      <input id="h-phone" name="phone" type="tel" placeholder="(000) 000-0000">
-      <label class="fl" for="h-business">Business name</label>
+      <input id="h-phone" name="phone" type="tel" required placeholder="(000) 000-0000">
+      <label class="fl" for="h-business">Business name (Optional)</label>
       <input id="h-business" name="business" type="text" placeholder="Your business">
       <label class="fl" for="h-message">Message</label>
       <textarea id="h-message" name="message" rows="5" required placeholder="Tell us about your business and what you're looking for…"></textarea>
@@ -700,9 +700,10 @@ src="https://www.facebook.com/tr?id=2589113894876642&ev=PageView&noscript=1"/></
       e.preventDefault();
       const name = form.querySelector('#h-name').value.trim();
       const email = form.querySelector('#h-email').value.trim();
+      const phone = form.querySelector('#h-phone').value.trim();
       const message = form.querySelector('#h-message').value.trim();
-      if(!name || !email || !message){
-        alert('Please add your name, email, and a message.');
+      if(!name || !email || !phone || !message){
+        alert('Please add your name, email, phone, and a message.');
         return;
       }
       const btn = form.querySelector('button[type="submit"]');
