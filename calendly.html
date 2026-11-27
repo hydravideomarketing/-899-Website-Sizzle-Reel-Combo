@@ -77,6 +77,7 @@
     transition:transform .15s,box-shadow .15s;
   }
   .bar-book:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(252,255,0,.75)}
+  .bar-or{align-self:center;font-family:'Anton',sans-serif;text-transform:uppercase;color:#fff;font-size:18px;letter-spacing:.04em;line-height:1}
   .bar-links{margin-left:auto;display:flex;align-items:center;gap:22px;position:relative;z-index:2}
   .bar-nav{
     font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;
@@ -94,6 +95,7 @@
     .bar-phone{font-size:11px;letter-spacing:0}
     .bar-book{font-size:10.5px;padding:6px 11px;letter-spacing:.02em}
     .bar-cta{gap:8px}
+    .bar-or{font-size:13px}
   }
   @media (max-width:470px){
     .bar-phone{display:none}
@@ -208,16 +210,11 @@ src="https://www.facebook.com/tr?id=2589113894876642&ev=PageView&noscript=1"/></
 <body>
 
 <div class="bar top">
-  <a href="tel:8602819801" class="bar-phone"><span class="cw">Call </span>860-281-9801</a>
   <div class="bar-cta">
     <a href="#cal" class="bar-book">Book Your Call or<br>Meeting on Calendly →</a>
+    <span class="bar-or">or</span>
     <a href="/contact.html" class="bar-book">Fill Out Our<br>Contact Form →</a>
   </div>
-  <nav class="bar-links">
-    <a href="/" class="bar-nav">Home</a>
-    <a href="/calendly.html" class="bar-nav">Calendly</a>
-    <a href="/contact.html" class="bar-nav">Contact</a>
-  </nav>
 </div>
 <div class="bar bot"></div>
 <div class="bug"><span class="rec"></span> REC <b>$899</b> COMBO</div>
