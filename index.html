@@ -241,8 +241,14 @@
   .form-card .fl:first-child{margin-top:0}
   .form-card input,.form-card select{width:100%;padding:14px 16px;background:var(--purple-deep);border:1px solid var(--line-2);border-radius:4px;color:var(--paper);font-family:'Archivo';font-size:16px}
   .form-card input:focus,.form-card select:focus{outline:none;border-color:var(--yellow)}
+  .form-card textarea{width:100%;padding:14px 16px;background:var(--purple-deep);border:1px solid var(--line-2);border-radius:4px;color:var(--paper);font-family:'Archivo';font-size:16px;resize:vertical;min-height:120px}
+  .form-card textarea:focus{outline:none;border-color:var(--yellow)}
   .form-card .btn{width:100%;justify-content:center;margin-top:26px}
   .form-note{font-family:'Space Mono';font-size:11.5px;color:var(--lilac);text-align:center;margin-top:16px;letter-spacing:.04em}
+  .form-success{display:none;text-align:center}
+  .form-success .fs-mark{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:var(--yellow);color:var(--purple-deep);font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .form-success h3{font-family:'Anton',sans-serif;text-transform:uppercase;color:var(--paper);font-size:26px;margin:0 0 8px;letter-spacing:.02em}
+  .form-success p{color:var(--lilac);font-family:'Archivo';font-size:15px;line-height:1.5;margin:0}
 
   /* ---- two-column hero ---- */
   .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;width:100%}
@@ -610,9 +616,34 @@ src="https://www.facebook.com/tr?id=2589113894876642&ev=PageView&noscript=1"/></
 
     <div class="cta-row rev" style="justify-content:center;margin-top:36px">
       <a href="#book" class="btn"><span style="display:inline-block;text-align:center;line-height:1.15">Book Your Call or<br>Meeting on Calendly</span> <span class="arr">↑</span></a>
-      <span class="or-sep">or</span>
-      <a href="/contact.html" class="btn"><span style="display:inline-block;text-align:center;line-height:1.15">Fill Out Our<br>Contact Form</span> <span class="arr">→</span></a>
     </div>
+    <p class="form-note" style="margin-top:18px">or send us a message below ↓</p>
+
+    <form id="contactForm" class="form-card rev in" novalidate>
+      <input type="hidden" name="access_key" value="75790160-40d1-4504-aa73-d1ff0ba504a1">
+      <input type="hidden" name="subject" value="New contact form message — HydraVideo $899 Combo (Home)">
+      <input type="hidden" name="from_name" value="HydraVideo $899 Combo Site">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <label class="fl" for="h-name">Name</label>
+      <input id="h-name" name="name" type="text" required placeholder="Your name">
+      <label class="fl" for="h-email">Email</label>
+      <input id="h-email" name="email" type="email" required placeholder="you@business.com">
+      <label class="fl" for="h-phone">Phone</label>
+      <input id="h-phone" name="phone" type="tel" placeholder="(000) 000-0000">
+      <label class="fl" for="h-business">Business name</label>
+      <input id="h-business" name="business" type="text" placeholder="Your business">
+      <label class="fl" for="h-message">Message</label>
+      <textarea id="h-message" name="message" rows="5" required placeholder="Tell us about your business and what you're looking for…"></textarea>
+      <button class="btn" type="submit">Send Message <span class="arr">→</span></button>
+      <p class="form-note">We respond within 24 hours · Or call 860-281-9801</p>
+    </form>
+
+    <div id="formSuccess" class="form-card form-success rev in">
+      <div class="fs-mark">✓</div>
+      <h3>Message Sent</h3>
+      <p>Thanks — your message is on its way. We'll get back to you within 24 hours. In a hurry? Call <b style="color:var(--paper)">860-281-9801</b>.</p>
+    </div>
+
     <p class="form-note" style="margin-top:18px">Or call <b style="color:var(--paper)">860-281-9801</b></p>
   </div>
 </section>
@@ -659,6 +690,45 @@ src="https://www.facebook.com/tr?id=2589113894876642&ev=PageView&noscript=1"/></
       if(!open){q.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
     });
   });
+
+  // ===== Contact form (Web3Forms) =====
+  (function(){
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+    if(!form) return;
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const name = form.querySelector('#h-name').value.trim();
+      const email = form.querySelector('#h-email').value.trim();
+      const message = form.querySelector('#h-message').value.trim();
+      if(!name || !email || !message){
+        alert('Please add your name, email, and a message.');
+        return;
+      }
+      const btn = form.querySelector('button[type="submit"]');
+      const btnText = btn.innerHTML;
+      btn.disabled = true; btn.innerHTML = 'Sending…';
+      try{
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method:'POST',
+          body:new FormData(form),
+          headers:{'Accept':'application/json'}
+        });
+        const data = await res.json();
+        if(data.success){
+          form.style.display='none';
+          success.style.display='block';
+          if(typeof fbq === 'function'){ fbq('track','Lead'); fbq('track','Contact'); }
+        } else {
+          btn.disabled = false; btn.innerHTML = btnText;
+          alert('Something went wrong sending your message. Please call 860-281-9801.');
+        }
+      } catch(err){
+        btn.disabled = false; btn.innerHTML = btnText;
+        alert('Network error. Please call 860-281-9801 or try again.');
+      }
+    });
+  })();
 
 </script>
 
